@@ -144,6 +144,7 @@ interface Article {
     link?: string; // external link
     additionalInfo?: string; // additional info like magazine name and number
     notice?: string; // optional notice shown before opening or downloading a PDF
+    noticeHighlight?: string; // optional part of the notice rendered in bold
 }interface VideoItem {
   title: string;
   description: string;
@@ -425,7 +426,7 @@ const content = {
       }
     ] as VideoItem[],
     articles: [
-        { title: "Origen y desarrollo de un movimiento de educación libre. Procesos de experimentación e innovación pedagógica etnografía histórica de seis experiencias educativas contemporáneas (1993-2022)", titleSuffix: " Procesos de experimentación e innovación pedagógica etnografía histórica de seis experiencias educativas contemporáneas (1993-2022)", author: "Aritz Goñi Goikoetxea", tags: ["Fundamentos", "Investigación", "Historia"], file: "/pdfs/ORIGEN-Y-DESARROLLO-DE-UN-MOVIMIENTO-DE-EDUCACION-LIBRE.pdf", notice: "Os presentamos la tesis doctoral de Aritz Goñi, que estuvo en El Roure unos días para estudiar nuestra experiencia. Sintonizamos muy bien con él y la tesis nos parece un trabajo de investigación muy completo y cuidado del movimiento de innovación educativa en el que participamos. Somos una de los seis centros que eligió para su estudio, podéis encontrar la parte dedicada a El Roure de las páginas 283 a 332. Gracias, Aritz por este enorme trabajo!" },
+        { title: "Origen y desarrollo de un movimiento de educación libre. Procesos de experimentación e innovación pedagógica etnografía histórica de seis experiencias educativas contemporáneas (1993-2022)", titleSuffix: " Procesos de experimentación e innovación pedagógica etnografía histórica de seis experiencias educativas contemporáneas (1993-2022)", author: "Aritz Goñi Goikoetxea", tags: ["Fundamentos", "Investigación", "Historia"], file: "/pdfs/ORIGEN-Y-DESARROLLO-DE-UN-MOVIMIENTO-DE-EDUCACION-LIBRE.pdf", notice: "Os presentamos la tesis doctoral de Aritz Goñi, que estuvo en El Roure unos días para estudiar nuestra experiencia. Sintonizamos muy bien con él y la tesis nos parece un trabajo de investigación muy completo y cuidado del movimiento de innovación educativa en el que participamos. Somos una de los seis centros que eligió para su estudio, podéis encontrar la parte dedicada a El Roure de las páginas 283 a 332. Gracias, Aritz por este enorme trabajo!", noticeHighlight: "podéis encontrar la parte dedicada a El Roure de las páginas 283 a 332." },
         // Revista Roure (con PDF)
         { title: "ESCRIPTORROURES", author: "Paco Robles", tags: ["Escritura", "Revista Roure"], file: "/pdfs/ESCRITORROURES.pdf" },
         { title: "Amigos y amigas por carta", author: "Mercè de la Cruz", tags: ["Escritura", "Revista Roure"], file: "/pdfs/AMIGOS-Y-AMIGAS-POR-CARTA.pdf" },
@@ -737,7 +738,7 @@ const content = {
       }
     ] as VideoItem[],
     articles: [
-        { title: "Origen y desarrollo de un movimiento de educación libre. Procesos de experimentación e innovación pedagógica etnografía histórica de seis experiencias educativas contemporáneas (1993-2022)", titleSuffix: " Procesos de experimentación e innovación pedagógica etnografía histórica de seis experiencias educativas contemporáneas (1993-2022)", author: "Aritz Goñi Goikoetxea", tags: ["Fonaments", "Investigació", "Història"], file: "/pdfs/ORIGEN-Y-DESARROLLO-DE-UN-MOVIMIENTO-DE-EDUCACION-LIBRE.pdf", notice: "Us presentem la tesi doctoral d'Aritz Goñi, que va estar a El Roure uns dies per estudiar la nostra experiència. Vam sintonitzar molt bé amb ell i la tesi ens sembla un treball d'investigació molt complet i cuidat del moviment d'innovació educativa en què participem. Som un dels sis centres que va escollir per al seu estudi; podeu trobar la part dedicada a El Roure a les pàgines 283 a 332. Gràcies, Aritz, per aquest enorme treball!" },
+        { title: "Origen y desarrollo de un movimiento de educación libre. Procesos de experimentación e innovación pedagógica etnografía histórica de seis experiencias educativas contemporáneas (1993-2022)", titleSuffix: " Procesos de experimentación e innovación pedagógica etnografía histórica de seis experiencias educativas contemporáneas (1993-2022)", author: "Aritz Goñi Goikoetxea", tags: ["Fonaments", "Investigació", "Història"], file: "/pdfs/ORIGEN-Y-DESARROLLO-DE-UN-MOVIMIENTO-DE-EDUCACION-LIBRE.pdf", notice: "Us presentem la tesi doctoral d'Aritz Goñi, que va estar a El Roure uns dies per estudiar la nostra experiència. Vam sintonitzar molt bé amb ell i la tesi ens sembla un treball d'investigació molt complet i cuidat del moviment d'innovació educativa en què participem. Som un dels sis centres que va escollir per al seu estudi; podeu trobar la part dedicada a El Roure a les pàgines 283 a 332. Gràcies, Aritz, per aquest enorme treball!", noticeHighlight: "podeu trobar la part dedicada a El Roure a les pàgines 283 a 332." },
         // Revista Roure (amb PDF)
         { title: "ESCRIPTORROURES", author: "Paco Robles", tags: ["Escriptura", "Revista Roure"], file: "/pdfs/ESCRITORROURES.pdf" },
         { title: "Amigos y amigas por carta", author: "Mercè de la Cruz", tags: ["Escriptura", "Revista Roure"], file: "/pdfs/AMIGOS-Y-AMIGAS-POR-CARTA.pdf" },
@@ -2376,7 +2377,13 @@ const App: React.FC = () => {
               onClick={(event) => event.stopPropagation()}
             >
               <p style={{ fontSize: 'var(--internal-body-text)' }} className="font-serif leading-relaxed text-stone-700">
-                {pdfNoticeArticle.notice}
+                {pdfNoticeArticle.noticeHighlight
+                  ? pdfNoticeArticle.notice.split(pdfNoticeArticle.noticeHighlight).flatMap((part, index, parts) =>
+                      index < parts.length - 1
+                        ? [part, <strong key={index}>{pdfNoticeArticle.noticeHighlight}</strong>]
+                        : [part]
+                    )
+                  : pdfNoticeArticle.notice}
               </p>
               <div className="mt-6 flex gap-3">
                 <a
