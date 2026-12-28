@@ -137,11 +137,13 @@ interface ContentSection {
 
 interface Article {
     title: string;
+    titleSuffix?: string;
     author: string;
     tags: string[]; // Array of tags for each article
     file?: string; // optional path to a PDF file under `public/pdfs/` or an external URL
     link?: string; // external link
     additionalInfo?: string; // additional info like magazine name and number
+    notice?: string; // optional notice shown before opening or downloading a PDF
 }interface VideoItem {
   title: string;
   description: string;
@@ -423,6 +425,7 @@ const content = {
       }
     ] as VideoItem[],
     articles: [
+        { title: "Origen y desarrollo de un movimiento de educación libre. Procesos de experimentación e innovación pedagógica etnografía histórica de seis experiencias educativas contemporáneas (1993-2022)", titleSuffix: " Procesos de experimentación e innovación pedagógica etnografía histórica de seis experiencias educativas contemporáneas (1993-2022)", author: "Aritz Goñi Goikoetxea", tags: ["Fundamentos", "Investigación", "Historia"], file: "/pdfs/ORIGEN-Y-DESARROLLO-DE-UN-MOVIMIENTO-DE-EDUCACION-LIBRE.pdf", notice: "Os presentamos la tesis doctoral de Aritz Goñi, que estuvo en El Roure unos días para estudiar nuestra experiencia. Sintonizamos muy bien con él y la tesis nos parece un trabajo de investigación muy completo y cuidado del movimiento de innovación educativa en el que participamos. Somos una de los seis centros que eligió para su estudio, podéis encontrar la parte dedicada a El Roure de las páginas 283 a 332. Gracias, Aritz por este enorme trabajo!" },
         // Revista Roure (con PDF)
         { title: "ESCRIPTORROURES", author: "Paco Robles", tags: ["Escritura", "Revista Roure"], file: "/pdfs/ESCRITORROURES.pdf" },
         { title: "Amigos y amigas por carta", author: "Mercè de la Cruz", tags: ["Escritura", "Revista Roure"], file: "/pdfs/AMIGOS-Y-AMIGAS-POR-CARTA.pdf" },
@@ -734,6 +737,7 @@ const content = {
       }
     ] as VideoItem[],
     articles: [
+        { title: "Origen y desarrollo de un movimiento de educación libre. Procesos de experimentación e innovación pedagógica etnografía histórica de seis experiencias educativas contemporáneas (1993-2022)", titleSuffix: " Procesos de experimentación e innovación pedagógica etnografía histórica de seis experiencias educativas contemporáneas (1993-2022)", author: "Aritz Goñi Goikoetxea", tags: ["Fonaments", "Investigació", "Història"], file: "/pdfs/ORIGEN-Y-DESARROLLO-DE-UN-MOVIMIENTO-DE-EDUCACION-LIBRE.pdf", notice: "Us presentem la tesi doctoral d'Aritz Goñi, que va estar a El Roure uns dies per estudiar la nostra experiència. Vam sintonitzar molt bé amb ell i la tesi ens sembla un treball d'investigació molt complet i cuidat del moviment d'innovació educativa en què participem. Som un dels sis centres que va escollir per al seu estudi; podeu trobar la part dedicada a El Roure a les pàgines 283 a 332. Gràcies, Aritz, per aquest enorme treball!" },
         // Revista Roure (amb PDF)
         { title: "ESCRIPTORROURES", author: "Paco Robles", tags: ["Escriptura", "Revista Roure"], file: "/pdfs/ESCRITORROURES.pdf" },
         { title: "Amigos y amigas por carta", author: "Mercè de la Cruz", tags: ["Escriptura", "Revista Roure"], file: "/pdfs/AMIGOS-Y-AMIGAS-POR-CARTA.pdf" },
@@ -2135,6 +2139,7 @@ const App: React.FC = () => {
   // State for TextosView filtering - moved outside to persist across renders
   const [activeTopic, setActiveTopic] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [pdfNoticeArticle, setPdfNoticeArticle] = useState<Article | null>(null);
 
   const TextosView = () => {
     // All articles data structure
@@ -2156,6 +2161,11 @@ const App: React.FC = () => {
         return matchesTopic && matchesSearch;
       });
     }, [allArticles, activeTopic, searchQuery]);
+
+    const selectTopic = (topic: string | null) => {
+      setActiveTopic(topic);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
 
     return (
       <InternalPageLayout title={t.nav.textos}>
@@ -2196,7 +2206,7 @@ const App: React.FC = () => {
             </div>
             
             <button 
-                onClick={() => setActiveTopic(null)}
+                onClick={() => selectTopic(null)}
                 style={{ fontSize: 'var(--internal-body-text)', padding: 'calc(var(--internal-body-text) * 0.5) calc(var(--internal-body-text) * 1.2)' }}
                 className={`rounded-full font-serif font-medium border transition-all
                     ${activeTopic === null 
@@ -2209,7 +2219,7 @@ const App: React.FC = () => {
             {topics.map(topic => (
                 <button 
                     key={topic}
-                    onClick={() => setActiveTopic(topic)}
+                    onClick={() => selectTopic(topic)}
                     style={{ fontSize: 'var(--internal-body-text)', padding: 'calc(var(--internal-body-text) * 0.5) calc(var(--internal-body-text) * 1.2)' }}
                     className={`rounded-full font-serif font-medium border transition-all
                         ${activeTopic === topic
@@ -2234,12 +2244,28 @@ const App: React.FC = () => {
                 <div className="flex items-start justify-between mb-4 xl:mb-4 2xl:mb-5">
                   <div className="flex flex-wrap gap-1.5 justify-start w-full">
                     {article.tags.map((tag, i) => (
-                      <span key={i} className="text-xs md:text-sm xl:text-sm 2xl:text-base font-serif font-medium text-[#c1562e] bg-[#c1562e]/10 px-2 xl:px-2.5 2xl:px-3 py-1 xl:py-1 2xl:py-1.5 rounded whitespace-nowrap">{tag}</span>
+                      <button
+                        key={i}
+                        type="button"
+                        onClick={(event) => {
+                          event.preventDefault();
+                          event.stopPropagation();
+                          selectTopic(tag);
+                        }}
+                        className="text-xs md:text-sm xl:text-sm 2xl:text-base font-serif font-medium text-[#c1562e] bg-[#c1562e]/10 hover:bg-[#c1562e]/20 px-2 xl:px-2.5 2xl:px-3 py-1 xl:py-1 2xl:py-1.5 rounded whitespace-nowrap"
+                      >
+                        {tag}
+                      </button>
                     ))}
                   </div>
                 </div>
                 <h3 style={{ fontSize: 'var(--internal-body-text)' }} className="font-serif font-bold text-stone-800 mb-4 xl:mb-4 2xl:mb-6 group-hover:text-[#c1562e] transition-colors leading-tight">
-                  {article.title}
+                  {article.titleSuffix ? (
+                    <>
+                      {article.title.replace(article.titleSuffix, '')}
+                      <span className="font-normal">{article.titleSuffix}</span>
+                    </>
+                  ) : article.title}
                 </h3>
                 <p style={{ fontSize: 'calc(var(--internal-body-text) * 0.85)' }} className="text-stone-500 mb-2 xl:mb-2 2xl:mb-3 font-serif italic">
                   {article.author}
@@ -2266,45 +2292,67 @@ const App: React.FC = () => {
             );
             
             return hasLink ? (
-              <a 
+              <div
                 key={idx} 
-                href={article.link}
-                target="_blank"
-                rel="noopener noreferrer"
+                role="link"
+                tabIndex={0}
+                onClick={() => window.open(article.link, '_blank', 'noopener,noreferrer')}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    window.open(article.link, '_blank', 'noopener,noreferrer');
+                  }
+                }}
                 className="bg-white p-6 xl:p-7 2xl:p-8 rounded-xl border border-stone-200 shadow-sm hover:shadow-md transition-all group cursor-pointer block"
               >
                 <CardContent />
-              </a>
+              </div>
             ) : hasPdf ? (
-              <div key={idx} className="bg-white p-6 xl:p-7 2xl:p-8 rounded-xl border border-stone-200 shadow-sm hover:shadow-md transition-all group cursor-pointer block flex flex-col">
-                <a
-                  href={article.file}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1"
+              <div key={idx} className="bg-white p-6 xl:p-7 2xl:p-8 rounded-xl border border-stone-200 shadow-sm hover:shadow-md transition-all group block flex flex-col">
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => article.notice ? setPdfNoticeArticle(article) : window.open(article.file, '_blank', 'noopener,noreferrer')}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      article.notice ? setPdfNoticeArticle(article) : window.open(article.file, '_blank', 'noopener,noreferrer');
+                    }
+                  }}
+                  className="flex-1 text-left cursor-pointer"
                 >
                   <CardContent />
-                </a>
+                </div>
                 <div className="mt-4 flex gap-2">
-                  <a
-                    href={article.file}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
+                    onClick={() => article.notice ? setPdfNoticeArticle(article) : window.open(article.file, '_blank', 'noopener,noreferrer')}
                     className="flex-1 bg-[#c1562e]/10 hover:bg-[#c1562e] text-[#c1562e] hover:text-white transition-all rounded px-3 py-2 text-xs md:text-sm font-serif font-medium text-center flex items-center justify-center gap-1"
                   >
                     <FileText size={14} />
                     {language === 'es' ? 'Ver' : 'Veure'}
-                  </a>
-                  <a
-                    href={article.file}
-                    download
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 bg-[#c1562e] text-white hover:bg-[#a0441e] transition-all rounded px-3 py-2 text-xs md:text-sm font-serif font-medium text-center flex items-center justify-center gap-1"
-                  >
-                    <Download size={14} />
-                    {language === 'es' ? 'Descargar' : 'Descarregar'}
-                  </a>
+                  </button>
+                  {article.notice ? (
+                    <button
+                      type="button"
+                      onClick={() => setPdfNoticeArticle(article)}
+                      className="flex-1 bg-[#c1562e] text-white hover:bg-[#a0441e] transition-all rounded px-3 py-2 text-xs md:text-sm font-serif font-medium text-center flex items-center justify-center gap-1"
+                    >
+                      <Download size={14} />
+                      {language === 'es' ? 'Descargar' : 'Descarregar'}
+                    </button>
+                  ) : (
+                    <a
+                      href={article.file}
+                      download
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 bg-[#c1562e] text-white hover:bg-[#a0441e] transition-all rounded px-3 py-2 text-xs md:text-sm font-serif font-medium text-center flex items-center justify-center gap-1"
+                    >
+                      <Download size={14} />
+                      {language === 'es' ? 'Descargar' : 'Descarregar'}
+                    </a>
+                  )}
                 </div>
               </div>
             ) : (
@@ -2314,6 +2362,48 @@ const App: React.FC = () => {
             );
           })}
         </div>
+
+        {pdfNoticeArticle?.notice && pdfNoticeArticle.file && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={language === 'es' ? 'Información sobre el PDF' : 'Informació sobre el PDF'}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/60 p-4"
+            onClick={() => setPdfNoticeArticle(null)}
+          >
+            <div
+              className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-white p-6 md:p-8 shadow-2xl"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <p style={{ fontSize: 'var(--internal-body-text)' }} className="font-serif leading-relaxed text-stone-700">
+                {pdfNoticeArticle.notice}
+              </p>
+              <div className="mt-6 flex gap-3">
+                <a
+                  href={pdfNoticeArticle.file}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 bg-[#c1562e]/10 hover:bg-[#c1562e] text-[#c1562e] hover:text-white transition-all rounded px-4 py-3 text-sm md:text-base font-serif font-medium text-center flex items-center justify-center gap-2"
+                  onClick={() => setPdfNoticeArticle(null)}
+                >
+                  <FileText size={16} />
+                  {language === 'es' ? 'Ver' : 'Veure'}
+                </a>
+                <a
+                  href={pdfNoticeArticle.file}
+                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 bg-[#c1562e] text-white hover:bg-[#a0441e] transition-all rounded px-4 py-3 text-sm md:text-base font-serif font-medium text-center flex items-center justify-center gap-2"
+                  onClick={() => setPdfNoticeArticle(null)}
+                >
+                  <Download size={16} />
+                  {language === 'es' ? 'Descargar' : 'Descarregar'}
+                </a>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Magazines logos section */}
         <div className="mt-16">
