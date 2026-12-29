@@ -437,7 +437,7 @@ const content = {
         { title: "Dues experiències de restauració", author: "Paco Robles", tags: ["Actividad", "Revista Roure"], file: "/pdfs/DUES-EXPERIENCIES-DE-RESTAURACIO.pdf" },
         { title: "El consumismo que enturbia el alma", author: "Cristóbal Gutiérrez", tags: ["Cristóbal Gutiérrez", "Familia", "Revista Roure"], file: "/pdfs/EL-CONSUMISMO-QUE-ENTURBIA-EL-ALMA.pdf" },
         { title: "El Roure Boletín 13", author: "Varios", tags: ["Ultima Revista", "Revista Roure"], file: "/pdfs/EL-ROURE-BOLETIN-13.pdf" },
-        { title: "En busca de una feminidad y masculinidad naturales", author: "Begoña González", tags: ["Género", "Revista Roure"], file: "/pdfs/EN-BUSCA-DE-UNA-FEMINIDAD-Y-MASCULINIDAD-NATURALES.pdf" },
+        { title: "En busca de una feminidad y masculinidad naturales", author: "Begoña González", tags: ["Género", "Revista Roure"], file: "/pdfs/EN%20BUSCA%20DE%20UNA%20FEMINIDAD%20Y%20MASCULINIDAD%20NATURALES.pdf" },
         { title: "¿Estamos o no haciendo matemáticas?", author: "Lara Jiménez", tags: ["Matemáticas", "Revista Roure"], file: "/pdfs/ESTAMOS-O-NO-HACIENDO-MATEMATICAS.pdf" },
         { title: "Hora de marcharme de El Roure", author: "Cristóbal Gutiérrez", tags: ["Cristóbal Gutiérrez", "Sistémica", "Revista Roure"], file: "/pdfs/HORA-DE-MARCHARME-DE-EL-ROURE.pdf" },
         { title: "In Memoriam", author: "Cristóbal Gutiérrez", tags: ["Cristóbal Gutiérrez", "Sistémica", "Revista Roure"], file: "/pdfs/IN-MEMORIAN.pdf" },
@@ -479,7 +479,7 @@ const content = {
         // Otros con PDF
         { title: "Cines, bebés y sensibilidad", author: "Cristóbal Gutiérrez", tags: ["Cristóbal Gutiérrez", "Familia"], file: "/pdfs/CINES-BEBES-Y-SENSIBILIDAD.pdf" },
         { title: "Boletin Roure - Especial Cristobal", author: "Varios", tags: ["Cristóbal Gutiérrez", "Duelo"], file: "/pdfs/Boletin Roure - Especial Cristobal.pdf" },
-        { title: "Habitar el espacio y el tiempo en la escuela alternativa", author: "José Contreras Domingo y Begoña González", tags: ["Aprendizaje"], file: "/pdfs/Habitar-el-espacio-y-el-tiempo-en-la-escuela-alternativa.pdf" },
+        { title: "Habitar el espacio y el tiempo en la escuela alternativa", author: "José Contreras Domingo y Begoña González", tags: ["Aprendizaje"], file: "/pdfs/Habitar%20el%20espacio%20y%20el%20tiempo%20en%20la%20escuela%20alternativa.pdf" },
     ]
   },
   ca: {
@@ -749,7 +749,7 @@ const content = {
         { title: "Dues experiències de restauració", author: "Paco Robles", tags: ["Activitat", "Revista Roure"], file: "/pdfs/DUES-EXPERIENCIES-DE-RESTAURACIO.pdf" },
         { title: "El consumismo que enturbia el alma", author: "Cristóbal Gutiérrez", tags: ["Cristóbal Gutiérrez", "Família", "Revista Roure"], file: "/pdfs/EL-CONSUMISMO-QUE-ENTURBIA-EL-ALMA.pdf" },
         { title: "El Roure Boletín 13", author: "Varios", tags: ["Ultima Revista", "Revista Roure"], file: "/pdfs/EL-ROURE-BOLETIN-13.pdf" },
-        { title: "En busca de una feminidad y masculinidad naturales", author: "Begoña González", tags: ["Gènere", "Revista Roure"], file: "/pdfs/EN-BUSCA-DE-UNA-FEMINIDAD-Y-MASCULINIDAD-NATURALES.pdf" },
+        { title: "En busca de una feminidad y masculinidad naturales", author: "Begoña González", tags: ["Gènere", "Revista Roure"], file: "/pdfs/EN%20BUSCA%20DE%20UNA%20FEMINIDAD%20Y%20MASCULINIDAD%20NATURALES.pdf" },
         { title: "¿Estamos o no haciendo matemáticas?", author: "Lara Jiménez", tags: ["Matemàtiques", "Revista Roure"], file: "/pdfs/ESTAMOS-O-NO-HACIENDO-MATEMATICAS.pdf" },
         { title: "Hora de marcharme de El Roure", author: "Cristóbal Gutiérrez", tags: ["Cristóbal Gutiérrez", "Sistèmica", "Revista Roure"], file: "/pdfs/HORA-DE-MARCHARME-DE-EL-ROURE.pdf" },
         { title: "In Memoriam", author: "Cristóbal Gutiérrez", tags: ["Cristóbal Gutiérrez", "Sistèmica", "Revista Roure"], file: "/pdfs/IN-MEMORIAN.pdf" },
@@ -791,7 +791,7 @@ const content = {
         // Altres amb PDF
         { title: "Cines, bebés y sensibilidad", author: "Cristóbal Gutiérrez", tags: ["Cristóbal Gutiérrez", "Família"], file: "/pdfs/CINES-BEBES-Y-SENSIBILIDAD.pdf" },
         { title: "Boletin Roure - Especial Cristobal", author: "Varios", tags: ["Cristóbal Gutiérrez", "Dol"], file: "/pdfs/Boletin Roure - Especial Cristobal.pdf" },
-        { title: "Habitar el espacio y el tiempo en la escuela alternativa", author: "José Contreras Domingo y Begoña González", tags: ["Aprenentatge"], file: "/pdfs/Habitar-el-espacio-y-el-tiempo-en-la-escuela-alternativa.pdf" },
+        { title: "Habitar el espacio y el tiempo en la escuela alternativa", author: "José Contreras Domingo y Begoña González", tags: ["Aprenentatge"], file: "/pdfs/Habitar%20el%20espacio%20y%20el%20tiempo%20en%20la%20escuela%20alternativa.pdf" },
     ]
   }
 };
